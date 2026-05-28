@@ -1,0 +1,25 @@
+safe_id	accession	organism	group	length	uniprot_url	fasta_url
+human	P99999	Homo sapiens	mammal/primate	105	https://www.uniprot.org/uniprotkb/P99999/entry	https://rest.uniprot.org/uniprotkb/P99999.fasta
+chimpanzee	P99998	Pan troglodytes	mammal/primate	105	https://www.uniprot.org/uniprotkb/P99998/entry	https://rest.uniprot.org/uniprotkb/P99998.fasta
+gorilla	Q6WUX8	Gorilla gorilla gorilla	mammal/primate	105	https://www.uniprot.org/uniprotkb/Q6WUX8/entry	https://rest.uniprot.org/uniprotkb/Q6WUX8.fasta
+rhesus_macaque	P00002	Macaca mulatta	mammal/primate	105	https://www.uniprot.org/uniprotkb/P00002/entry	https://rest.uniprot.org/uniprotkb/P00002.fasta
+horse	P00004	Equus caballus	mammal/laurasiatheria	105	https://www.uniprot.org/uniprotkb/P00004/entry	https://rest.uniprot.org/uniprotkb/P00004.fasta
+bovine	P62894	Bos taurus	mammal/laurasiatheria	105	https://www.uniprot.org/uniprotkb/P62894/entry	https://rest.uniprot.org/uniprotkb/P62894.fasta
+pig	P62895	Sus scrofa	mammal/laurasiatheria	105	https://www.uniprot.org/uniprotkb/P62895/entry	https://rest.uniprot.org/uniprotkb/P62895.fasta
+rabbit	P00008	Oryctolagus cuniculus	mammal/lagomorph	105	https://www.uniprot.org/uniprotkb/P00008/entry	https://rest.uniprot.org/uniprotkb/P00008.fasta
+mouse	P62897	Mus musculus	mammal/rodent	105	https://www.uniprot.org/uniprotkb/P62897/entry	https://rest.uniprot.org/uniprotkb/P62897.fasta
+rat	P62898	Rattus norvegicus	mammal/rodent	105	https://www.uniprot.org/uniprotkb/P62898/entry	https://rest.uniprot.org/uniprotkb/P62898.fasta
+kangaroo	P00014	Macropus giganteus	mammal/marsupial	105	https://www.uniprot.org/uniprotkb/P00014/entry	https://rest.uniprot.org/uniprotkb/P00014.fasta
+chicken	P67881	Gallus gallus	bird	105	https://www.uniprot.org/uniprotkb/P67881/entry	https://rest.uniprot.org/uniprotkb/P67881.fasta
+mallard	P00020	Anas platyrhynchos	bird	105	https://www.uniprot.org/uniprotkb/P00020/entry	https://rest.uniprot.org/uniprotkb/P00020.fasta
+king_penguin	P00017	Aptenodytes patagonicus	bird	105	https://www.uniprot.org/uniprotkb/P00017/entry	https://rest.uniprot.org/uniprotkb/P00017.fasta
+alligator	P81280	Alligator mississippiensis	reptile	105	https://www.uniprot.org/uniprotkb/P81280/entry	https://rest.uniprot.org/uniprotkb/P81280.fasta
+snapping_turtle	P00022	Chelydra serpentina	reptile	105	https://www.uniprot.org/uniprotkb/P00022/entry	https://rest.uniprot.org/uniprotkb/P00022.fasta
+bullfrog	P00024	Aquarana catesbeiana	amphibian	105	https://www.uniprot.org/uniprotkb/P00024/entry	https://rest.uniprot.org/uniprotkb/P00024.fasta
+zebrafish	Q6IQM2	Danio rerio	fish	104	https://www.uniprot.org/uniprotkb/Q6IQM2/entry	https://rest.uniprot.org/uniprotkb/Q6IQM2.fasta
+common_carp	P00026	Cyprinus carpio	fish	104	https://www.uniprot.org/uniprotkb/P00026/entry	https://rest.uniprot.org/uniprotkb/P00026.fasta
+honeybee	P00038	Apis mellifera	invertebrate/insect	108	https://www.uniprot.org/uniprotkb/P00038/entry	https://rest.uniprot.org/uniprotkb/P00038.fasta
+c_elegans	P19974	Caenorhabditis elegans	invertebrate/nematode	111	https://www.uniprot.org/uniprotkb/P19974/entry	https://rest.uniprot.org/uniprotkb/P19974.fasta
+budding_yeast	P00044	Saccharomyces cerevisiae S288c	fungus	109	https://www.uniprot.org/uniprotkb/P00044/entry	https://rest.uniprot.org/uniprotkb/P00044.fasta
+arabidopsis	P29380	Arabidopsis thaliana	plant	112	https://www.uniprot.org/uniprotkb/P29380/entry	https://rest.uniprot.org/uniprotkb/P29380.fasta
+rice	Q0DI31	Oryza sativa subsp. japonica	plant	112	https://www.uniprot.org/uniprotkb/Q0DI31/entry	https://rest.uniprot.org/uniprotkb/Q0DI31.fasta

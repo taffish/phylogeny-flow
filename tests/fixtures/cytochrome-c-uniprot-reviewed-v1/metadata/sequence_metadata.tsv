@@ -1,0 +1,25 @@
+safe_id	accession	organism	group	expected_length	observed_length
+human	P99999	Homo sapiens	mammal/primate	105	105
+chimpanzee	P99998	Pan troglodytes	mammal/primate	105	105
+gorilla	Q6WUX8	Gorilla gorilla gorilla	mammal/primate	105	105
+rhesus_macaque	P00002	Macaca mulatta	mammal/primate	105	105
+horse	P00004	Equus caballus	mammal/laurasiatheria	105	105
+bovine	P62894	Bos taurus	mammal/laurasiatheria	105	105
+pig	P62895	Sus scrofa	mammal/laurasiatheria	105	105
+rabbit	P00008	Oryctolagus cuniculus	mammal/lagomorph	105	105
+mouse	P62897	Mus musculus	mammal/rodent	105	105
+rat	P62898	Rattus norvegicus	mammal/rodent	105	105
+kangaroo	P00014	Macropus giganteus	mammal/marsupial	105	105
+chicken	P67881	Gallus gallus	bird	105	105
+mallard	P00020	Anas platyrhynchos	bird	105	105
+king_penguin	P00017	Aptenodytes patagonicus	bird	105	105
+alligator	P81280	Alligator mississippiensis	reptile	105	105
+snapping_turtle	P00022	Chelydra serpentina	reptile	105	105
+bullfrog	P00024	Aquarana catesbeiana	amphibian	105	105
+zebrafish	Q6IQM2	Danio rerio	fish	104	104
+common_carp	P00026	Cyprinus carpio	fish	104	104
+honeybee	P00038	Apis mellifera	invertebrate/insect	108	108
+c_elegans	P19974	Caenorhabditis elegans	invertebrate/nematode	111	111
+budding_yeast	P00044	Saccharomyces cerevisiae S288c	fungus	109	109
+arabidopsis	P29380	Arabidopsis thaliana	plant	112	112
+rice	Q0DI31	Oryza sativa subsp. japonica	plant	112	112

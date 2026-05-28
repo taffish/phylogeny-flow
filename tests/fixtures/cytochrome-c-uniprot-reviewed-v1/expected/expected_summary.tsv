@@ -1,0 +1,10 @@
+metric	value
+dataset_id	cytochrome-c-uniprot-reviewed-v1
+source	UniProtKB/Swiss-Prot reviewed entries
+sequence_type	protein
+sequence_count	24
+min_length	104
+max_length	112
+recommended_formal_iqtree_model	LG
+recommended_formal_bootstrap	0
+recommended_formal_alrt	0

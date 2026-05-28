@@ -1,0 +1,5 @@
+path	sha256
+tests/fixtures/cytochrome-c-uniprot-reviewed-v1/metadata/source_accessions.tsv	e4894fd21d9885949a1e18bf999a0e455d9967f9ac6e1089b74b52b7b94d6c33
+tests/fixtures/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa	76e41bef279971da0b2a479a3f5bd9b2fa8b82082d6eaabf67460a247bca45a2
+tests/fixtures/cytochrome-c-uniprot-reviewed-v1/metadata/sequence_metadata.tsv	5985c75d7cbe363fc137b94e794bd280b2f88ea19776932ec5c4316fab653c4a
+tests/fixtures/cytochrome-c-uniprot-reviewed-v1/expected/expected_summary.tsv	c5a6b1a9fba67345d6dd0b70e1923f2b2372850c5b1ff4f0dedfd249221adb30

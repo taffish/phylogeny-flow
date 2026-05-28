@@ -1,0 +1,10 @@
+*.fasl
+*.dx64fsl
+*.lx64fsl
+.DS_Store
+release.md
+.taf-smoke.*
+.taf-formal.*
+smoke-out/
+cytc-out/
+cytc-*-out/
