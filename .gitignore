@@ -7,4 +7,6 @@ release.md
 .taf-formal.*
 smoke-out/
 cytc-out/
-cytc-*-out/
+tests/test-real-run-out/
+target/*
+!target/.gitkeep

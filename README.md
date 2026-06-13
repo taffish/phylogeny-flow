@@ -19,7 +19,7 @@ choose orthologs, infer species trees, or replace large workflow engines.
 
 - Name: `phylogeny-flow`
 - Command: `taf-phylogeny-flow`
-- Version: `0.1.0-r1`
+- Version: `0.2.0-r1`
 - Kind: `flow`
 - License: `Apache-2.0`
 
@@ -41,9 +41,10 @@ The default route is `MAFFT -> trimAl -> IQ-TREE`. FastTree is available as a
 fast approximate route. MUSCLE, Clustal Omega and ClipKIT are exposed as
 alternate route components. Static tree plots are generated with
 `taf-bioconductor-bioviz bioviz-tree` in journal style with readable labels.
-The report is bilingual and follows the broader TAFFISH report style used by
-the RNA-seq flow reports, including the embedded real TAFFISH logo and TAFFISH
-ecosystem links in the sidebar.
+The report is bilingual and follows the TAFFISH standalone flow-report
+template: the real TAFFISH logo, rendered tree images, evidence tables,
+interpretation text, navigation, and report runtime are embedded in one HTML
+file for offline review.
 
 ## Input
 
@@ -63,7 +64,7 @@ IQ-TREE route:
 
 ```sh
 taf-phylogeny-flow \
-  --input tests/fixtures/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
+  --input testdata/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
   --outdir cytc-iqtree-out \
   --model LG \
   --bootstrap 0 \
@@ -75,7 +76,7 @@ FastTree route:
 
 ```sh
 taf-phylogeny-flow \
-  --input tests/fixtures/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
+  --input testdata/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
   --outdir cytc-fasttree-out \
   --tree-engine fasttree \
   --model LG \
@@ -104,6 +105,43 @@ taf-phylogeny-flow \
   --outdir phylogeny-out \
   --plot-tree false
 ```
+
+## Advanced Step Parameters
+
+The normal flow options cover the stable analysis interface. For special cases,
+`0.2.0-r1` also exposes default-empty `@step: ... @:` passthrough slots at each
+real TAFFISH tool call. These slots are not used by default, so existing
+commands keep the same behavior. They are intended for advanced users who need
+an upstream option that the flow does not promote as a first-class parameter.
+
+Available slots:
+
+| Slot | Underlying call |
+| --- | --- |
+| `@seqkit-stats-step:` | `taf-seqkit seqkit stats` |
+| `@mafft-align-step:` | `taf-mafft mafft` |
+| `@muscle-align-step:` | `taf-muscle muscle` |
+| `@clustalo-align-step:` | `taf-clustal-omega clustalo` |
+| `@trimal-trim-step:` | `taf-trimal trimal` |
+| `@clipkit-trim-step:` | `taf-clipkit clipkit` |
+| `@iqtree-step:` | `taf-iqtree iqtree3` |
+| `@fasttree-dna-step:` | `taf-fasttree FastTree` for DNA |
+| `@fasttree-protein-step:` | `taf-fasttree FastTree` for protein |
+| `@bioviz-tree-step:` | `taf-bioconductor-bioviz bioviz-tree` |
+
+Example:
+
+```sh
+taf-phylogeny-flow \
+  --input sequences.fa \
+  --outdir phylogeny-out \
+  --model LG \
+  @iqtree-step: --quiet @:
+```
+
+Use these slots carefully: they are appended to a specific internal call, so
+the requested option must be valid for that upstream tool and compatible with
+the flow-managed input/output arguments.
 
 ## Output
 
@@ -163,22 +201,28 @@ All generated files are written under the explicit output directory:
 also keeps rectangular and circular layout subdirectories for quick inspection,
 reports and teaching examples. If `--plot-layout fan` is selected, a `fan/`
 subdirectory is additionally retained for that explicit primary view.
-`04_reports/phylogeny_report.html`
-collects bilingual run metrics, tree layout gallery, interpretation guidance,
-biological/bioinformatics context, result links and provenance tables in a
-single static report.
+`04_reports/phylogeny_report.html` collects bilingual run metrics, tree layout
+gallery, interpretation guidance, biological/bioinformatics context, result
+links and provenance tables in a single standalone static report. The displayed
+tree figures and readable tables are embedded inside the HTML, while the
+ordinary output files remain available in the result directory for reuse.
 
 ## Test Data
 
 r1 includes a tiny real formal fixture:
 
 ```text
-tests/fixtures/cytochrome-c-uniprot-reviewed-v1/
+testdata/cytochrome-c-uniprot-reviewed-v1/
 ```
 
 It contains 24 UniProtKB/Swiss-Prot reviewed eukaryotic cytochrome c protein
 sequences, plus accession metadata and checksums. The data are small enough to
 ship with the app and do not require a separate data app.
+
+`tests/smoke.sh` uses the tiny `testdata/toy-protein/` fixture. `tests/formal.sh`
+and `tests/test-real-run.sh` use the cytochrome c fixture. The real-run script
+builds the local wrapper and writes an inspectable example result to
+`tests/test-real-run-out/` by default.
 
 The fixture can be regenerated with:
 

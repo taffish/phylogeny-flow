@@ -3,7 +3,7 @@ set -eu
 
 script_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
 project_dir=$(CDPATH= cd "$script_dir/.." && pwd)
-fixture_dir="$project_dir/tests/fixtures/cytochrome-c-uniprot-reviewed-v1"
+fixture_dir="$project_dir/testdata/cytochrome-c-uniprot-reviewed-v1"
 seq_dir="$fixture_dir/sequences"
 meta_dir="$fixture_dir/metadata"
 expected_dir="$fixture_dir/expected"

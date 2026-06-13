@@ -1,4 +1,4 @@
-phylogeny-flow 0.1.0-r1
+phylogeny-flow 0.2.0-r1
 
 Purpose:
   Build a small, reproducible phylogeny workflow from homologous FASTA
@@ -95,6 +95,28 @@ Plot and report options:
   --force
       Replace phylogeny-flow outputs under an existing --outdir.
 
+Advanced step parameters:
+  Most users should use the stable flow options above. Advanced users may pass
+  extra options directly to selected underlying TAFFISH tool calls with
+  @step: ... @:. These slots are empty by default and do not change normal
+  runs.
+
+  Available step slots:
+      @seqkit-stats-step:
+      @mafft-align-step:
+      @muscle-align-step:
+      @clustalo-align-step:
+      @trimal-trim-step:
+      @clipkit-trim-step:
+      @iqtree-step:
+      @fasttree-dna-step:
+      @fasttree-protein-step:
+      @bioviz-tree-step:
+
+  Example:
+      taf-phylogeny-flow --input sequences.fa --outdir out \
+        @iqtree-step: --quiet @:
+
 Output tree:
   <outdir>/00_inputs/
       Original input copy, working FASTA/alignment snapshot, input summaries,
@@ -120,7 +142,9 @@ Output tree:
 
   <outdir>/04_reports/
       phylogeny_report.html, commands.sh, versions.tsv, methods.txt, and
-      flow_summary.tsv.
+      flow_summary.tsv. phylogeny_report.html embeds the TAFFISH logo,
+      rendered tree plots, evidence tables, interpretation text, and
+      navigation in one standalone file for offline review.
 
   <outdir>/run.manifest.json
       Machine-readable run manifest.
@@ -129,8 +153,9 @@ Report contents:
   The HTML report is a static bilingual TAFFISH project report with the real
   TAFFISH logo embedded in the HTML, one-click English/Chinese switching,
   active sidebar navigation, TAFFISH ecosystem links, overview metrics, route
-  summary, tree plots, evidence tables, interpretation guidance, deliverable
-  links, methods, versions, command provenance, and manifest pointers.
+  summary, embedded tree plots, evidence tables, interpretation guidance,
+  deliverable links, methods, versions, command provenance, and manifest
+  pointers.
 
   The top-level 03_results/tree/plots/tree.* files contain the primary layout
   selected by --plot-layout. Rectangular and circular layout subdirectories are
@@ -139,7 +164,7 @@ Report contents:
 
 Examples:
   taf-phylogeny-flow \
-    --input tests/fixtures/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
+    --input testdata/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
     --outdir cytc-iqtree-out \
     --model LG \
     --bootstrap 0 \
@@ -147,7 +172,7 @@ Examples:
     --threads 2
 
   taf-phylogeny-flow \
-    --input tests/fixtures/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
+    --input testdata/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa \
     --outdir cytc-fasttree-out \
     --tree-engine fasttree \
     --model LG \
@@ -180,3 +205,6 @@ Wrapper options:
   -h, --help       Show this help.
   -v, --version    Show package and command version.
   --compile        Print generated shell code instead of running it.
+
+Detailed documentation:
+  https://github.com/taffish/phylogeny-flow

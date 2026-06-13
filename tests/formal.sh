@@ -59,7 +59,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM HUP
 
-fixture="$project_dir/tests/fixtures/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa"
+fixture="$project_dir/testdata/cytochrome-c-uniprot-reviewed-v1/sequences/cytochrome_c_24.fa"
 
 cd "$project_dir"
 
@@ -69,7 +69,8 @@ taf check
 echo "[FORMAL] taf build"
 taf build
 
-flow_cmd="$project_dir/target/taf-phylogeny-flow-v0.1.0-r1"
+flow_cmd="$project_dir/target/taf-phylogeny-flow-v0.2.0-r1"
+report_check="$project_dir/../../../templates/flow-report/scripts/check-rendered-report.py"
 if [ ! -x "$flow_cmd" ]; then
     echo "formal: built flow command is missing or not executable: $flow_cmd" >&2
     exit 1
@@ -166,12 +167,21 @@ do
     grep -F 'tree_plot_label_align	none' "$out/04_reports/flow_summary.tsv" >/dev/null
     grep -F 'label_transform	pretty' "$out/03_results/tree/plots/tree_plot_summary.tsv" >/dev/null
     grep -F 'data-lang-toggle="zh"' "$out/04_reports/phylogeny_report.html" >/dev/null
+    grep -F 'data-template="taffish-flow-report"' "$out/04_reports/phylogeny_report.html" >/dev/null
+    grep -E 'data:image/(svg\+xml|png);base64,[A-Za-z0-9+/=]{40,}' "$out/04_reports/phylogeny_report.html" >/dev/null
+    if grep -E 'src="data:image/[^;]+;base64,"' "$out/04_reports/phylogeny_report.html" >/dev/null; then
+        echo "formal: report contains an empty embedded image payload: $out/04_reports/phylogeny_report.html" >&2
+        exit 1
+    fi
     grep -F 'TAFFISH logo' "$out/04_reports/phylogeny_report.html" >/dev/null
     grep -F 'TAFFISH Hub' "$out/04_reports/phylogeny_report.html" >/dev/null
     grep -F '系统发育分析报告' "$out/04_reports/phylogeny_report.html" >/dev/null
     grep -F 'Tree Layout Gallery' "$out/04_reports/phylogeny_report.html" >/dev/null
     if command -v python3 >/dev/null 2>&1; then
         python3 -m json.tool "$out/run.manifest.json" >/dev/null
+        if [ -f "$report_check" ]; then
+            python3 "$report_check" --require-logo-data-uri "$out/04_reports/phylogeny_report.html" >/dev/null
+        fi
     fi
 done
 
