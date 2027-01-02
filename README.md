@@ -2,9 +2,13 @@
 
 Phylogeny Flow turns a small set of homologous sequences or an existing alignment into a Newick tree, static figures and an offline report.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+[TAFFISH](https://taffish.com) develops and maintains this workflow.
 
-**TAFFISH Flow** · `phylogeny-flow` · `0.2.0-r1` · [TAFFISH Hub](https://taffish.github.io/en/apps/phylogeny-flow/0.2.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Flow** · `phylogeny-flow` · `0.2.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/phylogeny-flow/0.2.0-r1/).
 
 **[Workflow](#workflow) · [Installation](#installation) · [Input Data](#input-data) · [Quick Start](#quick-start) · [Results](#results) · [Usage](#usage) · [Citation](#license-and-citation)**
 
